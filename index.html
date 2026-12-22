@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!-- Tells the browser this is a modern HTML5 page -->
+<html lang="en">
+<!-- Page language is English, for screen readers and search engines -->
+<head>
+  <!-- Head holds info about the page, not visible content -->
+  <meta charset="utf-8">
+  <!-- Lets the page show any character, like é and – -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Makes the page fit phone screens instead of zooming out -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Keeps this concept out of Google so it never competes with the real restaurant -->
+  <title>New Windsor Family Restaurant — Website Concept by Guerz</title>
+  <!-- Text shown on the browser tab -->
+  <meta name="description" content="A homepage concept for New Windsor Family Restaurant on Windsor Hwy, designed by Guerz.">
+  <!-- Short summary for link previews -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Opens the connection to Google Fonts early so fonts load faster -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Same, for the server that sends the font files -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap">
+  <!-- Loads the two fonts: Archivo Black for headings, Inter for body text -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Loads all the site's styles from one shared file -->
+</head>
+<body>
+  <!-- Body holds everything people see -->
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Hidden link that appears on keyboard focus so keyboard users can jump past the nav -->
+
+  <p class="concept-banner">Concept homepage by <a href="https://guerz.lol">Guerz</a>. Not the restaurant's official site.</p>
+  <!-- Honest label so nobody mistakes this for the real site -->
+
+  <header class="site-header">
+    <!-- Top bar with the name and navigation -->
+    <a class="logo" href="#top">New Windsor<br>Family Restaurant</a>
+    <!-- The restaurant's name, which links back to the top -->
+    <nav aria-label="Main">
+      <!-- Main navigation, labeled for screen readers -->
+      <a class="nav-link" href="#menu">Menu</a>
+      <!-- Jumps to the menu section -->
+      <a class="nav-link" href="#hours">Hours</a>
+      <!-- Jumps to the hours section -->
+      <a class="nav-link" href="#visit">Visit</a>
+      <!-- Jumps to the address section -->
+      <a class="btn btn-primary" href="tel:+18455629050">Call 845-562-9050</a>
+      <!-- Tapping on a phone starts a call -->
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Main content; the skip link lands here -->
+
+    <section id="top" class="hero wrap">
+      <!-- First screen: headline, intro and hero photo -->
+      <div class="hero-text">
+        <!-- Left column with the words -->
+        <p class="eyebrow">351 Windsor Hwy · Open 7 days a week</p>
+        <!-- Small label above the headline -->
+        <h1>Diner classics and Latin favorites, all day.</h1>
+        <!-- The one main headline of the page -->
+        <p class="lead">Omelettes and pancakes from 7 AM, burgers and clubs at lunch, chuleta and parrillada at dinner. A family diner on Windsor Highway, with a menu for every appetite.</p>
+        <!-- Intro paragraph -->
+        <div class="btn-row">
+          <!-- Row of two buttons -->
+          <a class="btn btn-primary btn-lg" href="https://www.doordash.com/store/new-windsor-family-restaurant-new-windsor-42248733/">Order for pickup or delivery</a>
+          <!-- Sends people to their DoorDash page -->
+          <a class="btn btn-outline btn-lg" href="#menu">Browse the menu</a>
+          <!-- Jumps down to the menu -->
+        </div>
+      </div>
+      <img class="hero-img" src="images/parrillada.jpg" alt="The New Windsor Parrillada: grilled pork chop, chicken, steak, chorizo and sweet plantains on a platter at the diner counter" width="1600" height="1200">
+      <!-- Hero photo; width and height stop the page jumping while it loads -->
+    </section>
+
+    <ul class="facts wrap" aria-label="Quick facts">
+      <!-- Four quick-fact cards in a list -->
+      <li class="fact"><span class="fact-label">Hours</span><span class="fact-value">7 AM – 10 PM (Sun to 9)</span></li>
+      <!-- Hours card -->
+      <li class="fact"><span class="fact-label">Breakfast</span><span class="fact-value">Served all day</span></li>
+      <!-- Breakfast card -->
+      <li class="fact"><span class="fact-label">The menu</span><span class="fact-value">300+ dishes</span></li>
+      <!-- Menu size card -->
+      <li class="fact"><span class="fact-label">Kids</span><span class="fact-value">Kids menu, $9.95</span></li>
+      <!-- Kids menu card -->
+    </ul>
+
+    <section class="favorites" aria-labelledby="fav-h">
+      <!-- Dark band for the signature dishes -->
+      <div class="wrap">
+        <!-- Keeps content centered and not too wide -->
+        <p class="eyebrow eyebrow-gold">House favorites</p>
+        <!-- Small label -->
+        <h2 id="fav-h">Only at New Windsor.</h2>
+        <!-- Section heading -->
+        <div class="card-grid">
+          <!-- Grid of three dish cards -->
+          <article class="dish-card">
+            <!-- One dish card -->
+            <h3>New Windsor Parrillada <span class="price">$38.95</span></h3>
+            <!-- Dish name with price -->
+            <p>A mixed grill for the table: pork chop, chicken breast, steak and Mexican chorizo, with sweet fried plantains.</p>
+            <!-- Dish description -->
+          </article>
+          <article class="dish-card">
+            <!-- Second dish card -->
+            <h3>Chuleta Encebollada <span class="price">$25.95</span></h3>
+            <!-- Dish name with price -->
+            <p>Pork chops with fried onions, sweet fried plantains, avocado and rice.</p>
+            <!-- Dish description -->
+          </article>
+          <article class="dish-card">
+            <!-- Third dish card -->
+            <h3>My Country Breakfast <span class="price">$15.95</span></h3>
+            <!-- Dish name with price -->
+            <p>Scrambled eggs over soft tortillas with a chorizo patty and sweet fried plantains.</p>
+            <!-- Dish description -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu" aria-labelledby="menu-h">
+      <!-- The menu section -->
+      <div class="wrap">
+        <!-- Centered content -->
+        <div class="menu-head">
+          <!-- Heading row -->
+          <h2 id="menu-h">The menu</h2>
+          <!-- Section heading -->
+          <a class="text-link" href="https://www.doordash.com/store/new-windsor-family-restaurant-new-windsor-42248733/">See all 300+ dishes →</a>
+          <!-- Link to the full menu -->
+        </div>
+        <nav class="chips" aria-label="Menu sections">
+          <!-- Chips that jump to each part of the menu -->
+          <a class="chip" href="#breakfast">Breakfast</a>
+          <!-- Jumps to breakfast -->
+          <a class="chip" href="#lunch">Lunch</a>
+          <!-- Jumps to lunch -->
+          <a class="chip" href="#dinner">Dinner</a>
+          <!-- Jumps to dinner -->
+          <a class="chip" href="#kids">Kids</a>
+          <!-- Jumps to kids -->
+        </nav>
+
+        <h3 id="breakfast" class="menu-cat">Breakfast <span>Served all day</span></h3>
+        <!-- Breakfast heading -->
+        <ul class="menu-list">
+          <!-- Breakfast items -->
+          <li><span class="item-name">New Windsor Omelette</span><span class="price">$15.95</span><p>Red onions, mushrooms, Monterey Jack and guacamole on top.</p></li>
+          <!-- Item: name, price, description -->
+          <li><span class="item-name">Huevos Rancheros</span><span class="price">$17.95</span><p>Three eggs over easy, soft tortillas, jalapeño chorizo, avocado and rice.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Hungry Man</span><span class="price">$14.95</span><p>Short stack pancakes with sausage, bacon and ham.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Stuffed Nutella Short Stack</span><span class="price">$13.95</span><p>Pancakes or French toast with strawberries, banana and blueberries.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Corned Beef Hash</span><span class="price">$14.95</span><p>With two eggs, home fries and toast.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">The Ranchero Wrap</span><span class="price">$15.95</span><p>Two eggs, jalapeño chorizo, jalapeños, tomato, onions and cheddar.</p></li>
+          <!-- Item -->
+        </ul>
+
+        <h3 id="lunch" class="menu-cat">Lunch <span>Burgers, clubs and quesadillas</span></h3>
+        <!-- Lunch heading -->
+        <ul class="menu-list">
+          <!-- Lunch items -->
+          <li><span class="item-name">New Windsor Burger, 8 oz</span><span class="price">$15.95</span><p>Fried onions, mushrooms, mozzarella and onion rings.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Chipotle Burger, 8 oz</span><span class="price">$15.95</span><p>Bacon, avocado, cheddar and fries.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Reuben Sandwich</span><span class="price">$16.95</span><p>Pastrami or corned beef on grilled rye with sauerkraut and swiss.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Lemon Pepper Club</span><span class="price">$16.95</span><p>Chicken breast, avocado, bacon, lettuce, tomato and fries.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Philly Cheese Steak</span><span class="price">$16.95</span><p>Peppers, onions and mozzarella on grinder bread, with fries.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Steak Quesadilla</span><span class="price">$18.95</span><p>Grilled steak, peppers, onions and melted cheese.</p></li>
+          <!-- Item -->
+        </ul>
+
+        <h3 id="dinner" class="menu-cat">Dinner <span>Platters, steaks, seafood and pasta</span></h3>
+        <!-- Dinner heading -->
+        <ul class="menu-list">
+          <!-- Dinner items -->
+          <li><span class="item-name">Roast Turkey Dinner</span><span class="price">$22.95</span><p>Over apple stuffing, with cranberry sauce, mashed potatoes and vegetables.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Char-Broiled New York Steak</span><span class="price">$31.95</span><p>Mashed potatoes, vegetables and crispy fried onions on top.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Broiled Salmon</span><span class="price">$24.95</span><p>With your choice of soup or salad.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Broiled Stuffed Shrimp</span><span class="price">$26.95</span><p>Crab meat stuffing with a touch of scampi sauce.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Penne a la Vodka with Chicken</span><span class="price">$23.95</span><p>With your choice of soup or salad.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">The Classic Meat Lasagna</span><span class="price">$18.95</span><p>Layers of pasta, seasoned meat sauce and cheese.</p></li>
+          <!-- Item -->
+        </ul>
+
+        <h3 id="kids" class="menu-cat">Kids <span>Every plate $9.95</span></h3>
+        <!-- Kids heading -->
+        <ul class="menu-list">
+          <!-- Kids items -->
+          <li><span class="item-name">Cheeseburger, 6 oz</span><span class="price">$9.95</span><p>With fries.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Silver Dollar Pancakes</span><span class="price">$9.95</span><p>With chocolate chips.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Two Eggs Any Style</span><span class="price">$9.95</span><p>With home fries and toast.</p></li>
+          <!-- Item -->
+          <li><span class="item-name">Linguine and Meatball</span><span class="price">$9.95</span><p>With marinara sauce.</p></li>
+          <!-- Item -->
+        </ul>
+      </div>
+    </section>
+
+    <section id="hours" class="hours wrap" aria-labelledby="hours-h">
+      <!-- Hours section, two columns -->
+      <div class="hours-text">
+        <!-- Left column -->
+        <h2 id="hours-h">Hours</h2>
+        <!-- Section heading -->
+        <p>Early breakfast to late dinner, every day of the week. Breakfast is served until close.</p>
+        <!-- Short note -->
+        <img class="side-img" src="images/pancakes.jpg" alt="A stack of pancakes with Nutella, strawberries and banana, next to a mug of coffee" width="1200" height="1600" loading="lazy">
+        <!-- Pancake photo; lazy means it loads only when scrolled near -->
+      </div>
+      <dl class="hours-table">
+        <!-- Description list: each day group paired with its times -->
+        <div class="hours-row"><dt>Monday – Saturday</dt><dd>7:00 AM – 10:00 PM</dd></div>
+        <!-- Weekday hours -->
+        <div class="hours-row"><dt>Sunday</dt><dd>7:00 AM – 9:00 PM</dd></div>
+        <!-- Sunday hours -->
+      </dl>
+    </section>
+
+    <section id="visit" class="visit" aria-labelledby="visit-h">
+      <!-- Dark band with address and storefront photo -->
+      <div class="wrap visit-inner">
+        <!-- Centered two-column layout -->
+        <div class="visit-text">
+          <!-- Left column -->
+          <h2 id="visit-h">Come hungry</h2>
+          <!-- Section heading -->
+          <address>351 Windsor Hwy<br>New Windsor, NY 12553</address>
+          <!-- Address tag tells browsers and screen readers this is contact info -->
+          <p><a class="phone" href="tel:+18455629050">845-562-9050</a></p>
+          <!-- Tap-to-call phone number -->
+          <div class="btn-row">
+            <!-- Row of buttons -->
+            <a class="btn btn-light" href="https://maps.google.com/?q=351+Windsor+Hwy+New+Windsor+NY+12553">Get directions</a>
+            <!-- Opens Google Maps -->
+            <a class="btn btn-ghost" href="https://www.instagram.com/new.windsor.diner/">Instagram</a>
+            <!-- Their Instagram -->
+            <a class="btn btn-ghost" href="https://www.tiktok.com/@new.windsor.famil">TikTok</a>
+            <!-- Their TikTok -->
+          </div>
+        </div>
+        <img class="visit-img" src="images/storefront.jpg" alt="A family diner at dusk with warm lit windows and an Open sign" width="1600" height="900" loading="lazy">
+        <!-- Storefront photo -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <!-- Bottom of the page -->
+    <span>Concept for New Windsor Family Restaurant</span>
+    <!-- Reminder that this is a concept -->
+    <span>Site concept by <a href="https://guerz.lol">Guerz</a></span>
+    <!-- Credit link to the portfolio -->
+  </footer>
+</body>
+</html>

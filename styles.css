@@ -1,0 +1,110 @@
+/* ===== Color and font tokens: change these to restyle the whole site ===== */
+:root {
+  --ink: #1E1B18;          /* near-black text color */
+  --paper: #FFFDF8;        /* warm off-white page background */
+  --cream: #FFF3E0;        /* soft cream for bands and cards */
+  --muted: #4A443E;        /* softer text for paragraphs */
+  --line: #E5DCCF;         /* thin divider lines */
+  --red: #C8372D;          /* brand red for main buttons */
+  --red-dark: #A82A21;     /* darker red for small text, passes contrast */
+  --gold: #FFD48A;         /* gold accent on dark backgrounds */
+  --night: #2B2622;        /* card color on dark bands */
+  --head: 'Archivo Black', sans-serif; /* heading font */
+  --body: Inter, system-ui, sans-serif; /* body font, falls back to the system font */
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }                 /* padding counts inside an element's width */
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; } /* page defaults */
+img { max-width: 100%; height: auto; display: block; } /* images never overflow and leave no gap below */
+a { color: var(--red-dark); }                 /* default link color */
+a:hover { color: #7E1E17; }                   /* darker on hover */
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; } /* clear ring for keyboard users */
+h1, h2 { font-family: var(--head); font-weight: 400; line-height: 1.05; margin: 0; } /* headings use the bold display font */
+h2 { font-size: clamp(2rem, 4vw, 2.6rem); }   /* section headings scale with the screen */
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: 24px; padding-right: 24px; } /* centered content column */
+
+/* ===== Skip link: hidden until a keyboard user tabs to it ===== */
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 12px 16px; z-index: 10; } /* parked off screen */
+.skip-link:focus { left: 16px; }              /* slides into view on focus */
+
+/* ===== Concept banner ===== */
+.concept-banner { margin: 0; background: var(--ink); color: var(--paper); font-size: 0.85rem; text-align: center; padding: 8px 24px; } /* thin dark strip at the very top */
+.concept-banner a { color: var(--gold); }     /* gold link on dark */
+
+/* ===== Header ===== */
+.site-header { max-width: 1180px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; } /* name left, nav right, wraps on phones */
+.logo { font-family: var(--head); font-size: 1.35rem; line-height: 1.1; color: var(--ink); text-decoration: none; } /* restaurant name */
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; } /* nav links in a row */
+.nav-link { padding: 12px 14px; color: var(--ink); text-decoration: none; font-weight: 600; } /* big tap area for each link */
+
+/* ===== Buttons ===== */
+.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; } /* pill-shaped button base */
+.btn-lg { padding: 16px 26px; font-size: 1.05rem; } /* bigger version for the hero */
+.btn-primary { background: var(--red); color: #fff; } /* solid red button */
+.btn-primary:hover { background: var(--red-dark); color: #fff; } /* darker on hover */
+.btn-outline { border-color: var(--ink); color: var(--ink); } /* outlined button */
+.btn-light { background: var(--paper); color: var(--ink); } /* light button on dark band */
+.btn-ghost { border-color: var(--paper); color: var(--paper); } /* outlined button on dark band */
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; } /* buttons sit side by side and wrap */
+
+/* ===== Hero ===== */
+.hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 24px; padding-bottom: 56px; } /* two columns that stack on phones */
+.hero-text { flex: 1 1 min(420px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 20px; } /* text column */
+.hero h1 { font-size: clamp(2.4rem, 5.5vw, 3.4rem); } /* headline scales with screen size */
+.eyebrow { margin: 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red-dark); } /* small label */
+.eyebrow-gold { color: var(--gold); } /* label on dark band */
+.lead { margin: 0; font-size: 1.2rem; color: var(--muted); max-width: 34rem; } /* intro paragraph */
+.hero-img { flex: 1 1 min(420px, 100%); min-width: 0; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; } /* hero photo, cropped to fill */
+
+/* ===== Quick facts ===== */
+.facts { list-style: none; margin: 0 auto; padding-bottom: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; } /* card grid, as many columns as fit */
+.fact { background: var(--cream); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; } /* one fact card */
+.fact-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7A5B3A; } /* small label */
+.fact-value { font-size: 1.15rem; font-weight: 700; } /* bold value */
+
+/* ===== Favorites band ===== */
+.favorites { background: var(--ink); color: var(--paper); padding: 72px 0; } /* dark band */
+.favorites h2 { margin: 10px 0 32px; } /* spacing around heading */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; } /* three cards, stacking on phones */
+.dish-card { background: var(--night); border-radius: 22px; padding: 26px; } /* one dish card */
+.dish-card h3 { margin: 0 0 10px; font-size: 1.3rem; display: flex; justify-content: space-between; gap: 12px; } /* name left, price right */
+.dish-card p { margin: 0; color: #D9CFC2; } /* soft description text */
+.dish-card .price { color: var(--gold); white-space: nowrap; } /* gold price that never wraps */
+
+/* ===== Menu ===== */
+.menu { background: var(--cream); padding: 72px 0; } /* cream band */
+.menu-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end; } /* heading and link row */
+.text-link { font-weight: 700; padding: 12px 0; } /* bold link with tap room */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; } /* jump chips row */
+.chip { min-height: 48px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; text-decoration: none; } /* one pill chip */
+.chip:hover { background: var(--red); border-color: var(--red); color: #fff; } /* fills red on hover */
+.menu-cat { font-family: var(--head); font-weight: 400; font-size: 1.6rem; margin: 40px 0 12px; scroll-margin-top: 16px; } /* category heading; scroll margin keeps it off the screen edge */
+.menu-cat span { font-family: var(--body); font-size: 1rem; color: var(--muted); margin-left: 8px; } /* small subtitle after the heading */
+.menu-list { list-style: none; margin: 0; background: #fff; border-radius: 24px; padding: 12px clamp(16px, 4vw, 32px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 40px; } /* white card holding items in columns */
+.menu-list li { padding: 18px 0; border-bottom: 1px solid #EFE6DA; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; } /* one item row */
+.item-name { font-weight: 700; font-size: 1.1rem; } /* dish name */
+.menu-list .price { font-weight: 700; color: var(--red-dark); } /* red price */
+.menu-list p { flex-basis: 100%; margin: 0; font-size: 0.95rem; color: #5E574F; } /* description on its own line */
+
+/* ===== Hours ===== */
+.hours { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 72px; padding-bottom: 72px; } /* two columns */
+.hours-text { flex: 1 1 min(360px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 16px; } /* left column */
+.hours-text p { margin: 0; font-size: 1.1rem; color: var(--muted); } /* note text */
+.side-img { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; } /* pancake photo */
+.hours-table { flex: 1 1 min(420px, 100%); min-width: 0; margin: 0; font-size: 1.1rem; } /* right column list */
+.hours-row { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); } /* one row of hours */
+.hours-row dt { font-weight: 600; } /* day names in bold */
+.hours-row dd { margin: 0; } /* remove default indent */
+
+/* ===== Visit band ===== */
+.visit { background: var(--ink); color: var(--paper); padding: 72px 0; } /* dark band */
+.visit-inner { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; } /* two columns */
+.visit-text { flex: 1 1 min(360px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 16px; } /* left column */
+.visit address { font-style: normal; font-size: 1.25rem; } /* address without default italics */
+.visit p { margin: 0; } /* remove default spacing */
+.phone { color: var(--gold); font-size: 1.25rem; } /* gold phone link */
+.visit-img { flex: 1 1 min(420px, 100%); min-width: 0; min-width: 0; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; } /* storefront photo */
+
+/* ===== Footer ===== */
+.site-footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 32px; padding-bottom: 32px; font-size: 0.9rem; color: #5E574F; } /* small text row */
