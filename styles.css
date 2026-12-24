@@ -108,3 +108,50 @@ h2 { font-size: clamp(2rem, 4vw, 2.6rem); }   /* section headings scale with the
 
 /* ===== Footer ===== */
 .site-footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 32px; padding-bottom: 32px; font-size: 0.9rem; color: #5E574F; } /* small text row */
+
+/* ===== The diner's own look: red vinyl booths, mint counter, chrome trim ===== */
+.diner { --booth: #B5162B; --booth-deep: #7A0D1C; --mint: #A8DDD0; --mint-pale: #E4F5F0; --coffee: #3B2416; --chrome: linear-gradient(180deg, #F4F6F7 0%, #B9C0C4 45%, #EEF1F2 55%, #9AA3A8 100%); --sign: 'Righteous', 'Archivo Black', sans-serif; background: var(--mint-pale); } /* booth red, 60s mint, coffee brown and a brushed-chrome gradient */
+.diner h1, .diner h2 { font-family: var(--sign); font-weight: 400; letter-spacing: 0; } /* rounded retro lettering, like the sign out front */
+.diner .hero h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1.02; color: var(--booth); } /* booth-red headline */
+.diner-rating { margin: 0; align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: #fff; font-weight: 600; font-size: 0.95rem; box-shadow: inset 0 0 0 2px var(--mint); } /* rating pill */
+.diner-rating span { color: #D18A00; letter-spacing: 2px; margin-right: 6px; } /* gold stars */
+
+/* Checkerboard floor strip under the header */
+.diner .site-header { border-bottom: 0; } /* the strip replaces the header line */
+.diner .site-header::after { content: none; } /* nothing extra under the header */
+.diner .hero { position: relative; } /* holds the strip above it */
+.diner .hero::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 16px; background: repeating-conic-gradient(var(--coffee) 0 25%, #fff 0 50%) 0 0 / 16px 16px; border-radius: 3px; } /* black-and-white floor tiles */
+.diner .hero { padding-top: 48px; } /* room for the strip */
+
+/* Hero photo gets a chrome frame, like the trim on the counter */
+.diner .hero-img { border-radius: 18px; border: 8px solid transparent; background: var(--chrome) border-box; box-shadow: 0 18px 40px rgba(59, 36, 22, 0.25); } /* brushed-chrome edge */
+
+/* House favorites sit in a red vinyl booth band */
+.diner .favorites { background: var(--booth); background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 3px, transparent 3px 46px); } /* tufted booth seams */
+.diner .dish-card { background: var(--booth-deep); border-radius: 26px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.12); } /* puffy vinyl cushions */
+.diner .favorites h2 { color: #fff; } /* white heading on red */
+
+/* The menu reads like a laminated diner menu with a chrome edge */
+.diner .menu { background: var(--mint); } /* mint counter band */
+.diner .menu-list { border: 6px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--chrome) border-box; border-radius: 16px; box-shadow: 0 12px 28px rgba(59, 36, 22, 0.16); } /* white menu page in a chrome strip */
+.diner .menu-list li { border-bottom: 1px dashed #D5DEDB; } /* dashed line between items */
+.diner .menu-cat { font-family: var(--sign); color: var(--coffee); } /* category headings in the sign face */
+.diner .chip { border-color: var(--coffee); background: #fff; } /* white jump buttons */
+.diner .chip:hover { background: var(--booth); border-color: var(--booth); } /* booth red on hover */
+
+/* Buttons in booth red, facts as mint panels */
+.diner .btn-primary { background: var(--booth); } /* booth-red button */
+.diner .fact { background: #fff; box-shadow: inset 0 0 0 2px var(--mint); } /* white panels with a mint edge */
+.review-link { color: var(--gold); font-weight: 700; } /* review link in gold on the dark visit band */
+
+/* ===== Phone action bar: three buttons, like the diner's order counter ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .diner .action-bar { display: grid; grid-template-columns: 1.3fr 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 4px solid transparent; border-image: repeating-conic-gradient(var(--coffee) 0 25%, #fff 0 50%) 0 0 / 8px 8px; } /* three buttons with a checkerboard edge */
+  .diner .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: var(--coffee); background: var(--mint); } /* mint Call and Directions */
+  .diner .action-bar .action-main { background: var(--booth); color: #fff; } /* red Order button */
+  .diner { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .diner .hero .btn-row { display: none; } /* the bottom bar already has these */
+}
+.diner .logo { font-family: var(--sign); font-weight: 400; color: var(--booth-deep); } /* the name in the same sign lettering */
+.diner .hero h1 { font-size: clamp(2.6rem, 5.2vw, 3.9rem); } /* a touch smaller so "all day." stays together */

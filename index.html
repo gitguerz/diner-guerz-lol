@@ -18,12 +18,30 @@
   <!-- Opens the connection to Google Fonts early so fonts load faster -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap">
-  <!-- Loads the two fonts: Archivo Black for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Archivo+Black&family=Inter:wght@400;600;700&display=swap">
+  <!-- Loads three fonts: Righteous for the diner-sign headlines, Archivo Black for smaller headings, Inter for body text -->
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
+  <!-- The block below is business info written for Google, not for people: it helps the diner show up in Maps and search once this is its real site. Every value comes from its Google listing. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "New Windsor Family Restaurant",
+    "servesCuisine": ["Diner", "Latin American", "Breakfast"],
+    "telephone": "+1-845-562-9050",
+    "address": { "@type": "PostalAddress", "streetAddress": "351 Windsor Hwy", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.4614541, "longitude": -74.0525998 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "07:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:00", "closes": "21:00" }
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.5, "reviewCount": 106 }
+  }
+  </script>
+  <!-- End of the business info for Google -->
 </head>
-<body>
+<body class="diner">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,8 +74,8 @@
       <!-- First screen: headline, intro and hero photo -->
       <div class="hero-text">
         <!-- Left column with the words -->
-        <p class="eyebrow">351 Windsor Hwy · Open 7 days a week</p>
-        <!-- Small label above the headline -->
+        <p class="diner-rating"><span aria-hidden="true">★★★★★</span> 4.5 from 106 Google reviews</p>
+        <!-- Star rating from the diner's Google listing -->
         <h1>Diner classics and Latin favorites, all day.</h1>
         <!-- The one main headline of the page -->
         <p class="lead">Omelettes and pancakes from 7 AM, burgers and clubs at lunch, chuleta and parrillada at dinner. A family diner on Windsor Highway, with a menu for every appetite.</p>
@@ -243,6 +261,11 @@
           <h2 id="visit-h">Come hungry</h2>
           <!-- Section heading -->
           <address>351 Windsor Hwy<br>New Windsor, NY 12553</address>
+          <!-- Street address -->
+          <p>Open 7 days a week. Easy to reach from Newburgh, Vails Gate and Cornwall.</p>
+          <!-- Days open and nearby towns, so people searching from them find the diner -->
+          <p><a class="review-link" href="https://search.google.com/local/writereview?placeid=ChIJ5fH0x1kt3YkRIlKjf4xn_78">Leave a review on Google</a></p>
+          <!-- Opens Google's write-a-review box for the diner -->
           <!-- Address tag tells browsers and screen readers this is contact info -->
           <p><a class="phone" href="tel:+18455629050">845-562-9050</a></p>
           <!-- Tap-to-call phone number -->
@@ -261,6 +284,16 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens -->
+    <a class="action-main" href="https://www.doordash.com/store/new-windsor-family-restaurant-new-windsor-42248733/">Order</a>
+    <!-- Opens the diner's DoorDash page -->
+    <a href="tel:+18455629050">Call</a>
+    <!-- Starts a phone call -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=351+Windsor+Hwy+New+Windsor+NY+12553">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Bottom of the page -->
