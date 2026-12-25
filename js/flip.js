@@ -21,10 +21,11 @@ function size() {                                                    // fit to t
 function newCake() {                                                 // pour a fresh one
   cake = { x: px, y: py - 6, vx: 0, vy: 0, a: 0, w: 0, phase: 'cook', cook: [0, 0], pour: 0, side: 0, slide: 0 }; // cook[0] is the face on the pan, cook[1] the face up
 }
-function say(text, ms = 1800) { hint.textContent = text; msgTimer = ms; } // show a message for a while
+function say(text, ms = 1800) { if (hint.textContent !== text) hint.textContent = text; msgTimer = ms; } // show a message for a while
 
 // ---------- flipping ----------
 function flip(vy, vx = 0) {                                          // launch it: vy negative is up
+  played = true;                                                     // from now on, pancakes can burn
   if (cake.phase !== 'cook') return;                                 // only from the pan
   if (cake.cook[0] < .6) { say('Not yet. Wait for the bubbles.'); return; } // too early
   cake.phase = 'air'; cake.vy = vy; cake.vx = vx;                    // up it goes
@@ -45,13 +46,17 @@ function land() {                                                    // it came 
 }
 
 // ---------- each frame ----------
+let lastMove = performance.now();                                    // when the visitor last did anything
+for (const ev of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(ev, () => { lastMove = performance.now(); }, { passive: true }); // any sign of life
+const resting = () => still || performance.now() - lastMove > 4500;  // background motion stops by itself within 5 seconds, or right away with reduced motion
+let played = false;                                                  // has anyone flipped yet? the first pancake waits for you
 let last = performance.now();                                        // frame timing
 function frame(t) {                                                  // one frame
   const dt = Math.min(.05, (t - last) / 1000); last = t;             // seconds since last frame
   if (msgTimer > 0) { msgTimer -= dt * 1000; if (msgTimer <= 0) hint.textContent = cake.cook[0] > .6 ? 'Bubbles. Flick it now.' : 'Wait for the bubbles, then flick up on the pan.'; } // messages fade back to the instruction
   if (cake.phase === 'cook') {                                       // in the pan
     cake.pour = Math.min(1, cake.pour + dt * 3);                     // the batter spreads out
-    cake.cook[0] += dt * (cake.side ? .5 : .32);                     // the bottom cooks; the second side is quicker
+    if (played || cake.cook[0] < .66) cake.cook[0] += dt * (cake.side ? .5 : .32);                     // the bottom cooks; the second side is quicker
     if (cake.side && cake.cook[0] >= .95) { cake.phase = 'slide'; }  // both sides done: onto the plate
     else if (!msgTimer && cake.cook[0] > .6 && cake.cook[0] < .64) hint.textContent = 'Bubbles. Flick it now.'; // tell them it's time
     if (cake.cook[0] > 1.7) say('Burning! Flip it.', 900);           // left too long
@@ -105,7 +110,7 @@ function draw(t) {                                                   // one fram
   for (let i = 0; i < stack; i++) drawCake(plateX, plateY - 4 - i * 10, 0, .95, .95, .95); // the stack so far
   if (stack) { ctx.fillStyle = '#ffd36b'; ctx.beginPath(); ctx.roundRect(plateX - 12, plateY - 18 - (stack - 1) * 10, 24, 10, 3); ctx.fill(); } // a pat of butter on top
   // steam
-  if (cake.phase === 'cook' && !still) { ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { const sx = px - rx * .4 + i * rx * .27, ph = t / 600 + i; ctx.beginPath(); ctx.moveTo(sx, py - 20); ctx.bezierCurveTo(sx + Math.sin(ph) * 10, py - 50, sx - Math.sin(ph) * 10, py - 75, sx, py - 100); ctx.stroke(); } } // wisps rising
+  if (cake.phase === 'cook' && !resting()) { ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { const sx = px - rx * .4 + i * rx * .27, ph = t / 600 + i; ctx.beginPath(); ctx.moveTo(sx, py - 20); ctx.bezierCurveTo(sx + Math.sin(ph) * 10, py - 50, sx - Math.sin(ph) * 10, py - 75, sx, py - 100); ctx.stroke(); } } // wisps rising
   // the pancake
   if (cake.phase !== 'done') {                                       // there's one in play
     const s = cake.phase === 'cook' ? .4 + .6 * cake.pour : 1;       // it spreads as it's poured
@@ -126,7 +131,7 @@ canvas.addEventListener('pointerup', e => {                          // let go: 
   track = [];                                                        // done
 });
 flipBtn.addEventListener('click', () => flip(-600, 0));               // "Flip": a perfect flick
-window.addEventListener('keydown', e => { if (e.key === ' ' && document.activeElement === canvas) { e.preventDefault(); flip(-600, 0); } }); // Space works too when the pan has focus
+window.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && document.activeElement === canvas) { e.preventDefault(); flip(-600, 0); } }); // Space works too when the pan has focus
 
 // ---------- hand tracking: jerk your hand up ----------
 let landmarker = null, camOn = false, lastY = null, lastT = 0;       // hand model, camera, last palm height
@@ -142,10 +147,10 @@ handBtn.addEventListener('click', async () => {                      // "Flip wi
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
     }
-    camOn = true; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // it's on
+    camOn = true; handBtn.textContent = 'Turn camera off'; // it's on
     say('Hold your hand like the pan handle. Jerk it up to flip.', 3000); // new instruction
     watch(video);                                                    // start watching
-  } catch (err) { handBtn.textContent = 'Camera unavailable'; }      // no camera, or permission denied
+  } catch (err) { handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.'; }      // no camera, or permission denied
 });
 function watch(video) {                                              // read the hand every frame
   if (!camOn) return;                                                // stopped
@@ -161,7 +166,7 @@ function watch(video) {                                              // read the
 function stopCam() {                                                 // turn the camera off
   camOn = false; const v = document.getElementById('cam');           // stop tracking
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
-  v.srcObject = null; handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Flip with my hand'; // back to the start
+  v.srcObject = null; handBtn.textContent = 'Flip with my hand'; // back to the start
 }
 
 // ---------- open now, and today's row ----------

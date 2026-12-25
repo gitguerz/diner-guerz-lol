@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">                                                              <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">                <!-- phone-friendly scaling -->
-  <title>New Windsor Family Restaurant, diner on Windsor Hwy (concept by Guerz)</title> <!-- tab title -->
-  <meta name="description" content="A family diner on Windsor Highway, New Windsor. Breakfast served all day, burgers and clubs, chuleta and parrillada. Open 7 days, 7 AM to 10 PM (Sundays to 9).">  <!-- search snippet -->
+  <title>New Windsor Family Restaurant | Diner in New Windsor, NY (concept by Guerz)</title> <!-- tab title -->
+  <meta name="description" content="Breakfast all day, burgers, clubs, chuleta and parrillada at 351 Windsor Hwy, New Windsor, NY. Open 7 days from 7 AM. Call 845-562-9050.">  <!-- search snippet -->
   <meta name="robots" content="noindex">                                              <!-- concept only: keep it out of search -->
-  <meta property="og:title" content="New Windsor Family Restaurant: flip it">         <!-- link preview title -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
   <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet"> <!-- fat diner-sign letters, round friendly body -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                               <!-- all styles live here; date-stamped so browsers fetch it fresh -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                               <!-- all styles live here; date-stamped so browsers fetch it fresh -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Restaurant","name":"New Windsor Family Restaurant","servesCuisine":["Diner","American","Latin American"],"telephone":"+1-845-562-9050","address":{"@type":"PostalAddress","streetAddress":"351 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4614541,"longitude":-74.0525998},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"21:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.5,"reviewCount":106},"sameAs":["https://www.instagram.com/new.windsor.diner/"]}
+  {"@context":"https://schema.org","@type":"Restaurant","name":"New Windsor Family Restaurant", "description": "Breakfast all day, burgers, clubs, chuleta and parrillada at 351 Windsor Hwy, New Windsor, NY. Open 7 days from 7 AM. Call 845-562-9050.", "image": "https://diner.guerz.lol/images/og.jpg", "url": "https://diner.guerz.lol/","servesCuisine":["Diner","American","Latin American"],"telephone":"+1-845-562-9050","address":{"@type":"PostalAddress","streetAddress":"351 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4614541,"longitude":-74.0525998},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"21:00"}],"sameAs":["https://www.instagram.com/new.windsor.diner/"]}
   </script>                                                                            <!-- business details for search engines -->
+  <link rel="canonical" href="https://diner.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="New Windsor Family Restaurant | Diner in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Breakfast all day, burgers, clubs, chuleta and parrillada at 351 Windsor Hwy, New Windsor, NY. Open 7 days from 7 AM. Call 845-562-9050."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://diner.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://diner.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A pancake in a skillet next to a specials board"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the restaurant's official site. The griddle is drawn in code; the photos are stand-ins.</p> <!-- honest banner -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the restaurant's official site. The griddle is drawn in code; the photos are stand-ins.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main"><span>New Windsor</span> Family Restaurant</a>      <!-- name -->
@@ -30,15 +38,15 @@
     <a class="btn btn-cherry" href="tel:+18455629050">Call 845-562-9050</a>           <!-- phone -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: flip a pancake -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-head">
         <h1 id="hero-title">Breakfast all day. <span>Flip one.</span></h1>             <!-- headline and the instruction -->
       </div>
       <div class="griddle">                                                            <!-- the stage -->
-        <p class="flip-hint" id="flip-hint">Wait for the bubbles, then flick up on the pan.</p> <!-- what to do -->
-        <canvas id="pan" aria-label="A pancake cooking in a skillet. When bubbles show, flick up on the pan or press Flip to flip it."></canvas> <!-- the skillet -->
+        <p class="flip-hint" id="flip-hint" role="status">Wait for the bubbles, then flick up on the pan.</p> <!-- what to do -->
+        <canvas role="button" id="pan" aria-label="A pancake cooking in a skillet. When bubbles show, flick up on the pan or press Flip to flip it."></canvas> <!-- the skillet -->
         <div class="griddle-actions">
           <button type="button" class="btn btn-chrome" id="flip">Flip</button>         <!-- for keyboards, screen readers and the impatient -->
           <button type="button" class="btn btn-chrome" id="hand-on">Flip with my hand</button> <!-- camera -->
@@ -153,7 +161,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. The griddle is drawn in code; hand tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/flip.js?v=20261225a"></script>                        <!-- the pancake -->
+  <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
+  <script type="module" src="js/flip.js?v=20261225c"></script>                        <!-- the pancake -->
 </body>
 </html>

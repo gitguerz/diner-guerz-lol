@@ -37,10 +37,10 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); }                /* section headings *
 /* ---------- header ---------- */
 .top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 24px; padding: 10px clamp(16px, 4vw, 48px); background: var(--cherry); color: #fff; box-shadow: inset 0 -5px 0 var(--chrome); } /* cherry bar with a chrome edge */
 .brand { font: 400 22px/1 var(--sign); text-decoration: none; } /* name */
-.brand span { display: block; font-size: 13px; font-family: var(--body); font-weight: 900; letter-spacing: .02em; opacity: .9; } /* "New Windsor" above */
+.brand span { display: block; font-size: 13px; font-family: var(--body); font-weight: 900; letter-spacing: .02em; } /* "New Windsor" above */
 .nav { display: flex; gap: 22px; margin-right: auto; font-weight: 900; font-size: 16px; } /* section links */
-.nav a { text-decoration: none; opacity: .85; }            /* quiet */
-.nav a:hover { opacity: 1; }                               /* brighter */
+.nav a { text-decoration: none; }                          /* full strength: faded white on cherry was too faint */
+.nav a:hover { text-decoration: underline; }               /* underline on hover */
 .open-badge { margin: 0; font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap; } /* live open / closed */
 .open-badge::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #f3b3bb; } /* pale when closed */
 .open-badge.is-open::before { background: #6bf0a0; box-shadow: 0 0 8px #6bf0a0; } /* lit when open, like an OPEN sign */
@@ -60,7 +60,7 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); }                /* section headings *
 .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "head head" "griddle board"; gap: 18px clamp(20px, 3vw, 40px); padding: clamp(18px, 3vw, 36px) clamp(16px, 4vw, 48px) clamp(40px, 5vw, 64px); background: repeating-linear-gradient(90deg, var(--seafoam) 0 46px, #93cfc1 46px 48px); } /* tufted vinyl booth stripes */
 .hero-head { grid-area: head; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 32px; } /* headline and its line */
 .hero h1 { font-size: clamp(38px, 5vw, 70px); color: var(--ink); } /* the headline */
-.hero h1 span { color: var(--cherry); }                    /* "Flip one." */
+.hero h1 span { color: #b3152b; }                    /* "Flip one." */
 .lede { margin: 0; max-width: 40ch; font-size: 18px; }     /* what it is */
 .griddle { grid-area: griddle; background: #2a2f33; color: #fff; border-radius: 20px; padding: 14px 16px 14px; box-shadow: inset 0 0 0 6px var(--chrome); position: relative; } /* the flat-top, framed in chrome */
 .flip-hint { margin: 2px 8px 4px; font: 400 clamp(18px, 1.8vw, 24px)/1.2 var(--sign); color: #ffe7a8; } /* what to do */
@@ -152,3 +152,9 @@ address a { color: var(--cherry); text-decoration: none; } /* phone */
   .btn { transition: none; }                               /* no fades */
   .ticket { transform: none !important; }                  /* pages lie straight */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
+@media (max-width: 430px) { .top { flex-wrap: wrap; row-gap: 6px; } } /* narrow phones and 400% zoom: wrap instead of running off the edge */
